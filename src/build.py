@@ -70,6 +70,7 @@ ICONS = {name: _svg_file(file) for name, file in [
     ("github", "github"), ("google-scholar", "google-scholar"), ("medium", "medium"),
     ("researchgate", "researchgate"), ("twitter-x", "twitter-x")]}
 ICONS["linkedin"] = ("0 0 24 24", '<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>')
+ICONS["orcid"] = ("0 0 24 24", '<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="currentColor">iD</text>')
 ICONS["email"] = ("0 0 24 24", '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/>')
 
 
@@ -318,7 +319,7 @@ def research_entry(r, i):
 def award_entry(a):
     text = join([f'<p class="award-highlight">{a["highlight"]}</p>' if a.get("highlight") else "",
                  f'<p>{a["description"]}</p>' if a.get("description") else ""])
-    note = f'<details><summary>About this award</summary><p>{a["note"]}</p></details>' if a.get("note") else ""
+    note = f'<p class="award-note">{a["note"]}</p>' if a.get("note") else ""
     return f"""<article class="award">
   <div class="award-meta">
     <p class="entry-date">{a.get("date", "")}</p>
@@ -414,7 +415,7 @@ def home():
 def page(title, intro, inner):
     return f"""<section class="page-head wrap">
   <h1>{title}</h1>
-  <p class="lede">{intro}</p>
+  {f'<p class="lede">{intro}</p>' if intro else ""}
 </section>
 <div class="wrap content">
 {inner}
@@ -435,9 +436,8 @@ def publications_page():
         row("Posters", '<ul class="pubs">' + join(poster_entry(p, True) for p in c.POSTERS) + "</ul>", "posters"),
     ]
     return page("Publications",
-                'Papers and preprints are pulled from my '
-                f'<a href="https://scholar.google.com/citations?hl=en&amp;user={c.SCHOLAR_ID}" target="_blank" rel="noopener">Google Scholar</a> '
-                "profile and refreshed automatically; posters are listed below them.", join(rows))
+                f'See more on my <a href="https://scholar.google.com/citations?hl=en&amp;user={c.SCHOLAR_ID}" target="_blank" rel="noopener">Google Scholar</a>.',
+                join(rows))
 
 
 PAGES = {
@@ -458,7 +458,7 @@ PAGES = {
                   f"<dt>{k}</dt><dd>{v}</dd>" for k, v in c.SKILLS) + "</dl>")]))),
     "education.html": lambda: document("Education", "education", page(
         "Education",
-        "From a strong grounding in computer science and engineering to doctoral research and training in biomedical engineering.",
+        "",
         join([row("Degrees &amp; schooling", join(entry(e) for e in c.EDUCATION)),
               row("Graduate training programs", join(entry(e, bare=True) for e in c.PROGRAMS), "programs"),
               row("Certifications", li_list(ext(u, t, "") for t, u in c.CERTIFICATIONS)),

@@ -34,6 +34,7 @@ NAV = [
 PROFILE_LINKS = [
     ("email", "#contact", "Email"),
     ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
+    ("orcid", "https://orcid.org/0009-0000-3030-6148", "ORCID"),
     ("linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
     ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
     ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
@@ -64,7 +65,7 @@ BIO = [
 
 INTERESTS = [
     "Diffusion MRI", "White matter tractometry", "Neuroimaging pipelines", "Machine learning",
-    "Digital health &amp; AI", "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
+    "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
 ]
 
 # Hand-written news items that don't belong to any list below: (date "YYYY-MM" or "YYYY", html)

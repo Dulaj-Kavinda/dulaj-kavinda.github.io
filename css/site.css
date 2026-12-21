@@ -188,6 +188,7 @@ figcaption { font-size: .84rem; color: var(--faint); margin-top: 6px; line-heigh
 .award-meta .entry-date { margin: 4px 0 12px; }
 .award h3 { font-size: 1.28rem; margin-bottom: 10px; }
 .award p { color: var(--muted); max-width: 800px; }
+.award .award-note { font-size: .84rem; line-height: 1.5; color: var(--muted); margin-top: 4px; }
 .award .award-highlight { color: var(--ink); font-weight: 500; }
 details { font-size: .9rem; color: var(--muted); }
 summary { cursor: pointer; color: var(--accent); font-weight: 500; }
