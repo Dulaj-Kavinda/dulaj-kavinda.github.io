@@ -11,6 +11,15 @@ SITE = {
     "year": 2026,
 }
 
+# Google Scholar profile id: publications are pulled from it by `python3 src/scholar.py`
+# (and weekly by .github/workflows/update-publications.yml).
+SCHOLAR_ID = "IfszygYAAAAJ"
+
+# How many recent items the "News" list on the home page shows. News is generated automatically
+# from the dated items below (experience, education, programs, awards, posters, publications);
+# add a "news" field to an item to override its wording, or "news": False to hide it.
+NEWS_COUNT = 6
+
 NAV = [
     ("home", "About", "index.html"),
     ("research", "Research", "research.html"),
@@ -21,11 +30,11 @@ NAV = [
     ("awards", "Awards", "awards.html"),
 ]
 
-# (icon, url, label). icon = file in images/icons (svg) or a Font Awesome class
+# (icon, url, label). icon = a name in ICONS in build.py
 PROFILE_LINKS = [
-    ("fa-envelope", "#contact", "Email"),
+    ("email", "#contact", "Email"),
     ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
-    ("fa-linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
+    ("linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
     ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
     ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
     ("medium", "https://medium.com/@DulajDasanayake", "Medium"),
@@ -34,23 +43,23 @@ PROFILE_LINKS = [
 
 PROFILE = {
     "photo": "profile/profile-photo.jpg",
-    "title": "Ph.D. Student, Biomedical Engineering",
+    "title": "Ph.D. Student &amp; Graduate Research Assistant",
+    "department": "Biomedical Engineering",
     "affiliation": "Brain Mapping &amp; Neuroimaging Lab<br>West Virginia University",
     "affiliation_url": "https://www.wvu.edu",
 }
 
 BIO = [
-    "I am a Ph.D. student in Biomedical Engineering at <strong>West Virginia University</strong>, working in the "
-    "Brain Mapping &amp; Neuroimaging Lab at the Benjamin M. Statler College of Engineering and Mineral Resources, "
-    "and a 2026–27 <strong>Deppe Fellow</strong>. My research uses diffusion MRI to study the "
-    "brain's white matter, with a focus on tractometry, nonlinear tract registration and machine learning. My current project, "
-    "<strong>BundleShape</strong>, quantifies the morphology of white matter bundles from nonlinear bundle registration.",
-    "Before my doctoral studies I spent several years as a software engineer at the <strong>London Stock Exchange "
-    "Group</strong> and <strong>Xeptagon</strong>, building trading and climate-finance systems. I hold a B.Sc. "
-    "Engineering (Hons.) in Computer Science and Engineering from the <strong>University of Moratuwa</strong>, "
-    "Sri Lanka, graduating with First Class Honors. My earlier research spans deep generative models for financial "
-    "time series (published at IEEE BigData and ICOIACT), LLM-based deobfuscation of Android SDKs, and healthcare "
-    "interoperability with HL7v2.",
+    "I am a Ph.D. student and Graduate Research Assistant in Biomedical Engineering at West Virginia University, "
+    "working in the Brain Mapping &amp; Neuroimaging Lab at the Benjamin M. Statler College of Engineering and Mineral "
+    "Resources. My research centres on diffusion MRI and the brain's white matter: measuring how its microstructure "
+    "and shape vary along fibre bundles, and using nonlinear registration and machine learning to make those "
+    "measurements reliable across people and populations.",
+    "Before my doctoral studies I worked as a software engineer at the London Stock Exchange Group and Xeptagon, "
+    "building trading and climate-finance systems. I hold a B.Sc. Engineering (Hons.) in Computer Science and "
+    "Engineering from the University of Moratuwa, Sri Lanka, with First Class Honors. Along the way I have worked on "
+    "deep generative models for financial time series, LLM-based analysis of obfuscated Android code, and healthcare "
+    "interoperability.",
 ]
 
 INTERESTS = [
@@ -58,41 +67,45 @@ INTERESTS = [
     "Digital health &amp; AI", "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
 ]
 
-# (date, html)
-NEWS = [
-    ("Oct 2026", "Presented the <strong>BundleShape</strong> poster at the Van Liere and WV IDeA Research Conference, WVU."),
-    ("Aug 2026", "Presented <strong>BundleShape</strong> at the <strong>NIH BRAIN Initiative Conference</strong> in Rockville, MD."),
-    ("2026", "Awarded the <strong>Deppe Fellowship</strong> for 2026–27 by the Statler College of Engineering, WVU."),
-    ("2026", "Joined <strong>BridgesDH</strong>, WVU's NSF Research Traineeship (NRT) in digital health and AI."),
-    ("Jan 2026", "Started my Ph.D. in Biomedical Engineering at West Virginia University in the Brain Mapping &amp; Neuroimaging Lab."),
-    ("Dec 2025", "Paper on hybrid ML for market-exit forecasting published at <strong>IEEE ICOIACT 2025</strong>."),
-    ("Dec 2023", "Virtually presented our deep learning market-bottom forecasting paper at <strong>IEEE BigData 2023</strong>."),
-    ("Jul 2023", "Graduated with First Class Honors from the University of Moratuwa."),
-]
+# Hand-written news items that don't belong to any list below: (date "YYYY-MM" or "YYYY", html)
+NEWS_EXTRA = []
 
-PUBLICATIONS = [
+# Publications come from Google Scholar (data/scholar.json). Entries here add or correct details for a
+# Scholar item whose title starts with "match" (case-insensitive): full author names, venue, links, month.
+# A paper that is on Scholar but not here still appears, with Scholar's own details.
+PUBLICATION_DETAILS = [
     {
+        "match": "BundleMorphometry",
+        "kind": "preprint",
+        "short": "bioRxiv",
+        "authors": "D. Dasanayake, S. N. Amit, B. Q. Chandio",
+        "on": "2026-11",
+    },
+    {
+        "match": "Hybrid Machine Learning for Strategic Market Exit Forecasting",
         "key": "icoiact25",
-        "authors": "<strong>D. Dasanayake</strong>, M. Gunarathna, C. Mahaarachchi, J. Kalsara, S. Ahangama, I. Perera",
-        "title": "Hybrid Machine Learning for Strategic Market Exit Forecasting: Adversarial Modeling and Supervised Classification",
-        "summary": "WGAN-GP forecasting, wave-shape recognition and XGBoost to predict market tops.",
+        "authors": "D. Dasanayake, M. Gunarathna, C. Mahaarachchi, J. Kalsara, S. Ahangama, I. Perera",
         "venue": "Proceedings of the 8th IEEE International Conference on Information and Communications Technology (ICOIACT)",
         "short": "IEEE ICOIACT",
         "place": "Yogyakarta, Indonesia",
-        "year": 2025,
+        "on": "2025-12",
         "links": [("https://doi.org/10.1109/ICOIACT67584.2025.11344867", "DOI")],
     },
     {
+        "match": "A Novel Approach for Deep Learning-Powered Forecasting of Market Bottoms",
         "key": "bigdata23",
-        "authors": "<strong>D.M.D.K. Dasanayake</strong>, H.Y. Dilshan, H.D.K.Y. Rathnaweera, S. Ahangama, I. Perera",
         "title": "A Novel Approach for Deep Learning-Powered Forecasting of Market Bottoms in Cryptocurrency and Stock Trading",
+        "authors": "D.M.D.K. Dasanayake, H.Y. Dilshan, H.D.K.Y. Rathnaweera, S. Ahangama, I. Perera",
         "venue": "Proceedings of the IEEE International Conference on Big Data (Big Data)",
         "short": "IEEE BigData",
         "place": "Sorrento, Italy",
-        "year": 2023,
+        "on": "2023-12",
         "links": [("https://doi.org/10.1109/BigData59044.2023.10386273", "DOI"), ("https://youtu.be/sZjwhfJUSSc", "Video")],
     },
 ]
+
+# Name variants that get highlighted in author lists
+MY_NAMES = ["D. Dasanayake", "D.M.D.K. Dasanayake", "D Dasanayake", "DMDK Dasanayake"]
 
 BLOG_POSTS = [
     {
@@ -129,6 +142,7 @@ EDUCATION = [
             "<br><br>Research focus: diffusion MRI tractometry, nonlinear tract registration, white matter analysis and machine learning.",
         )],
         "badge": ("https://www.wvu.edu", "West Virginia University"),
+        "news": [("2026-01", "Started my Ph.D. in Biomedical Engineering at West Virginia University, joining the Brain Mapping &amp; Neuroimaging Lab.")],
     },
     {
         "logo": "logos/uom.png", "alt": "UOM Logo",
@@ -143,6 +157,7 @@ EDUCATION = [
             "Database Systems, Software Architecture, Concurrent Programming, Bioinformatics.",
         )],
         "badge": ("https://uom.lk", "University of Moratuwa"),
+        "news": [("2023-07", "Graduated with First Class Honors in Computer Science and Engineering from the University of Moratuwa.")],
     },
     {
         "logo": "logos/esoft.png", "alt": "ESOFT Logo",
@@ -183,6 +198,7 @@ CAREER = [
                      "Conducting Ph.D. research on diffusion MRI tractometry and white matter microstructure analysis, "
                      "processing large neuroimaging datasets on HPC environments with DIPY-based pipelines.")],
         "tech": "Python, DIPY, SLURM HPC, Bash, Linux",
+        "news": False,  # covered by the Ph.D. start in EDUCATION
         "badge": ("https://www.wvu.edu", "West Virginia University"),
     },
     {
@@ -192,6 +208,8 @@ CAREER = [
                      "Designed and developed full-stack modules integrating commercial APIs with climate finance trading platforms "
                      "and eco-management systems, and built containerized microservices for independent deployment and scalability.")],
         "tech": "React, Next.js, Node.js, NestJS, .NET, Docker, PostgreSQL, AWS, Git",
+        "news": [("2025-11", "Promoted to Senior Software Engineer at Xeptagon."),
+                 ("2025-05", "Joined Xeptagon as a Software Engineer.")],
         "badge": ("https://www.xeptagon.com", "Xeptagon (Pvt) Ltd"),
     },
     {
@@ -201,6 +219,7 @@ CAREER = [
                      "Developed and tested the Post Trade Transaction Processing System (PTTPS) for the FX team, and enhanced the "
                      "FortressFX test framework with Kafka topic updates, step definitions and Jenkins-based integration testing.")],
         "tech": "C++, Java, CMake, Conan, Apache Kafka, Jenkins, Oracle DB, Git",
+        "start": "2023-07",
         "badge": ("https://www.lseg.com", "London Stock Exchange Group"),
     },
     {
@@ -210,6 +229,7 @@ CAREER = [
                      "Completed an independent research project implementing a mapping accelerator for the HL7v2 messaging standard in "
                      "WSO2 Open Healthcare, with YAML-based event transformations between HL7v2 and XML/JSON.")],
         "tech": "Java, WSO2 EI, HTTP REST, HL7",
+        "start": "2021-12",
         "badge": ("https://wso2.com", "WSO2 Lanka (Pvt) Ltd"),
     },
     {
@@ -218,6 +238,7 @@ CAREER = [
         "entries": [("Jan. 2022 – Jul. 2022",
                      "Handled data scraping, visualization, and analysis for business insights.")],
         "tech": "Python, Pandas, Matplotlib, MongoDB",
+        "start": "2022-01",
         "badge": ("https://www.thinkbluedata.com", "Think Blue Data Co. Ltd"),
     },
 ]
@@ -289,8 +310,9 @@ POSTERS = [
         "authors": "<strong>D. Dasanayake</strong>, S. N. Amit, B. Q. Chandio",
         "title": "BundleShape: Quantifying White Matter Morphology Using Nonlinear Bundle Registration",
         "presentations": [
-            ("NIH BRAIN Initiative Conference", "Rockville, MD", "Aug. 11–13, 2026"),
-            ("Van Liere and WV IDeA Research Conference", "West Virginia University", "Oct. 2–3, 2026"),
+            # (meeting, place, dates as shown, "YYYY-MM" for sorting and news)
+            ("NIH BRAIN Initiative Conference", "Rockville, MD", "Aug. 11–13, 2026", "2026-08"),
+            ("Van Liere and WV IDeA Research Conference", "West Virginia University", "Oct. 2–3, 2026", "2026-10"),
         ],
         "photos": [
             ("photos/conferences/nih-brain-2026.jpg", "Presenting BundleShape at the NIH BRAIN Initiative Conference, Rockville, MD, Aug. 2026"),
@@ -304,13 +326,16 @@ PROGRAMS = [
     {
         "heading": "Bridges in Digital Health (BridgesDH) – NSF Research Traineeship",
         "subheading": "Graduate trainee, West Virginia University",
+        "short": "BridgesDH",
+        "start": "2026",
+        "news": [("2026", "Joined BridgesDH, WVU's NSF Research Traineeship (NRT) program in digital health and AI.")],
         "entries": [("2026 – Present",
                      "BridgesDH is a graduate traineeship at West Virginia University supported by the U.S. National Science Foundation "
                      "through its NSF Research Traineeship (NRT) program. It trains master's and doctoral students from engineering, "
                      "computer science, mathematics, medicine, health and the physical sciences to work in collaborative teams, "
                      "developing and applying data science and AI to digital health challenges such as rising healthcare costs, "
                      "an aging population and health disparities in rural communities.")],
-        "photos": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees on a team-building ropes course"),
+        "photos": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees at an outdoor team-building activity"),
                    ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
     },
 ]
@@ -405,10 +430,11 @@ RESEARCH = [
 # ------------------------------------------------------------------- awards
 AWARDS = [
     {
-        "title": "Deppe Fellowship",
+        "title": "Deppe Fellowship Award",
         "date": "2026–27",
-        "highlight": "Awarded the Deppe Fellowship for the 2026–27 academic year by the Benjamin M. Statler College of Engineering and Mineral Resources, West Virginia University.",
-        "description": "The fellowship supports graduate student research in the biological, biotechnological and biomedical sciences at the Statler College. I'm grateful to the Department of Chemical and Biomedical Engineering, my advisor, and the donors whose generosity makes it possible.",
+        "on": "2026",
+        "description": "Recognized with the Deppe Fellowship Award for the 2026–27 academic year by the Benjamin M. Statler College of Engineering and Mineral Resources, West Virginia University. With thanks to the Department of Chemical and Biomedical Engineering, my advisor, and the donors who make it possible.",
+        "note": "The Deppe endowment supports graduate student research in the biological, biotechnological and biomedical sciences at the Statler College.",
     },
     {
         "logos": [("logos/uom.png", "UOM Logo")],
@@ -419,6 +445,7 @@ AWARDS = [
     {
         "logos": [("logos/huawei.png", "Huawei Logo")],
         "title": "5th Place – All-Island ICT Competition (Network Track)",
+        "on": "2022-12",
         "date": "Dec. 2022",
         "description": "Ranked 5th in Huawei's national-level ICT Competition (Network Track), demonstrating strong understanding and application of core networking technologies.",
         "images": [("photos/awards/huawei-ict-2022.png", "The Huawei ICT Competition")],
@@ -427,6 +454,7 @@ AWARDS = [
     {
         "logos": [("logos/huawei.png", "Huawei Logo")],
         "title": "Excellent Student Award in APAC Region – Huawei Global AppsUP 2021",
+        "on": "2021-10",
         "date": "Oct. 2021",
         "highlight": "\"Smart Reader\" mobile application using Flutter integrating Huawei kits won the Excellent Student Award from the Asia Pacific region.",
         "description": "Integrating Huawei's scanning and machine learning kits within the Flutter framework was identified as a significant contribution. Used technologies are Flutter, Dart, and HMS Core. The app is launched on Huawei AppGallery.",
@@ -436,6 +464,7 @@ AWARDS = [
     {
         "logos": [("logos/ieee.png", "IEEE Logo"), ("logos/iasa.png", "IASA Logo")],
         "title": "Top 20 – InnovMind IDEATHON",
+        "on": "2020-12",
         "date": "Dec. 2020",
         "highlight": "Selected for the Top 20 finalists for the project, \"IoT Based Touchless Elevator Control\" at the InnovMind Ideathon by IEEE IAS, SLTC.",
         "description": "It was implemented as a novel application for the passengers' using elevators, designed to avoid touching the virus-contaminated surfaces on elevator buttons for the issue that arose with the COVID pandemic. A touchless elevator system is designed using a QR code scanner for device identification and MQTT protocol for communication with elevator controllers.",
@@ -446,6 +475,7 @@ AWARDS = [
     {
         "logos": [("logos/ieee.png", "IEEE Logo"), ("logos/ieeextreme.png", "IEEE Xtreme Logo")],
         "title": "73rd Place – IEEE Xtreme 14.0",
+        "on": "2020-10",
         "date": "Oct. 2020",
         "description": "Ranked 73rd in Sri Lanka in the globally competitive 24-hour coding contest IEEE Xtreme 14.0, highlighting algorithmic thinking and real-time problem-solving.",
         "note": "IEEE Xtreme is an international, 24-hour programming competition where teams of IEEE student members compete in solving algorithmic challenges under time pressure, testing both collaboration and problem-solving expertise.",
@@ -453,6 +483,7 @@ AWARDS = [
     {
         "logos": [("logos/seds-mora.jpg", "SEDS Logo"), ("logos/acc.png", "ACC Logo")],
         "title": "1st Runners Up – Tracking Device Design Competition",
+        "on": "2019-09",
         "date": "Sep. 2019",
         "highlight": "Awarded 1st Runners Up in a joint competition by SEDS Mora and Arthur C. Clarke Institute for designing a precision tracking unit for a water rocket.",
         "description": "The design is a measurement unit for a water rocket to find the distance from its launching position to the falling position and the maximum altitude it travels. GPS technology with NodeMCU is used as a microcontroller to get measurements and a mobile phone was used as the display having communication through Wi-Fi. A barometer was used to find the altitude.",
@@ -460,6 +491,7 @@ AWARDS = [
     },
     {
         "title": "Mahapola Merit Scholarship",
+        "on": "2018-10",
         "date": "Oct. 2018",
         "description": "Awarded by the University Grants Commission, Sri Lanka, for academic excellence in the G.C.E. Advanced Level; ranked 23rd in the district and 230th island-wide out of over 32,000 candidates.",
     },
