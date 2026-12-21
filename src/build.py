@@ -183,11 +183,13 @@ def header(active):
     items = join(
         f'<a href="{href}"{" class=\"active\" aria-current=\"page\"" if key == active else ""}>{label}</a>'
         for key, label, href in c.NAV)
-    return f"""<div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
-<header class="site-header">
+    return f"""<header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">{SITE["first"]} <span>{SITE["last"]}</span></a>
-    <nav id="site-nav" class="site-nav">{items}<a class="cv-link" href="{SITE["cv_url"]}" target="_blank" rel="noopener">CV ↗</a></nav>
+    <a class="brand" href="index.html">{SITE["name"]}</a>
+    <nav id="site-nav" class="site-nav">
+      {items}
+      <a class="cv-link" href="{SITE["cv_url"]}" target="_blank" rel="noopener">CV</a>
+    </nav>
     <div class="header-tools">
       {THEME_BUTTON}
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
@@ -212,24 +214,22 @@ def footer():
     </div>
     {social_links("footer-links")}
   </div>
-  <div class="wrap footer-legal"><span>© {SITE["year"]} {SITE["name"]}</span><a href="{SITE["cv_url"]}" target="_blank" rel="noopener">Curriculum vitae</a></div>
+  <div class="wrap footer-legal">© {SITE["year"]} {SITE["name"]}</div>
 </footer>"""
 
 
-def row(label, inner, sid="", cls=""):
-    """A section with its title in the left margin, like a paper's section heading."""
+def row(title, inner, sid="", cls=""):
     i = f' id="{sid}"' if sid else ""
-    return f"""<section class="row {cls}"{i}>
-  <h2 class="row-label">{label}</h2>
-  <div class="row-body">
-    {inner}
-  </div>
+    k = f" {cls}" if cls else ""
+    return f"""<section class="block{k}"{i}>
+  <h2 class="block-title">{title}</h2>
+  {inner}
 </section>"""
 
 
 def pub_entry(p, n=None):
     links = join((ext(u, l) for u, l in p["links"]), " ")
-    num = f'<span class="pub-num">{n}</span>' if n else ""
+    num = f'<span class="pub-num">[{n}]</span>' if n else ""
     where = ", ".join(x for x in [f'<em>{p["venue"]}</em>', p.get("place"), str(p["year"] or "")] if x)
     cites = f' · cited by {p["citations"]}' if p.get("citations") else ""
     return f"""<li class="pub">
@@ -260,7 +260,7 @@ def entry(e, bare=False):
     org = f'<p class="entry-org">{ext(e["badge"][0], e["badge"][1], "org-link")}</p>' if e.get("badge") else ""
     sub = f'<p class="entry-sub">{e["subheading"]}</p>' if e.get("subheading") else ""
     rows = join(f'<p class="entry-date">{d}</p><p class="entry-text">{t}</p>' for d, t in e["entries"])
-    tech = f'<p class="entry-tech"><span>Tools</span> {e["tech"]}</p>' if e.get("tech") else ""
+    tech = f'<p class="entry-tech"><span>Tools:</span> {e["tech"]}</p>' if e.get("tech") else ""
     links = join((ext(u, l) for u, l in e.get("links", [])), " ")
     links = f'<div class="links">{links}</div>' if links else ""
     return f"""<article class="entry{" entry--bare" if bare else ""}">
@@ -287,7 +287,7 @@ def research_entry(r, i):
         pfig = photos([r["publication_figure"][::2]]) if r.get("publication_figure") else ""
         pub = f'<div class="callout"><p class="callout-label">Publication</p><ul class="pubs">{pub_entry(PUBS[r["publication"]])}</ul>{pfig}</div>'
     return f"""<article class="research" id="research-{i}">
-  <p class="research-num">{i}</p>
+  <p class="research-num">{i:02d}</p>
   <div>
     <h3>{r["title"]}</h3>
     <p class="research-role">{r["role"]}</p>
@@ -341,7 +341,7 @@ def document(title, active, body):
   {THEME_BOOT}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -362,51 +362,50 @@ def document(title, active, body):
 def home():
     P = c.PROFILE
     interests = join(f"<li>{x}</li>" for x in c.INTERESTS)
-    news = join(f'<li><span class="news-date">{date_label(d)}</span><span class="news-kind">{k}</span><span class="news-text">{t}</span></li>'
+    news = join(f'<li><span class="news-date">{date_label(d)}</span><span class="news-text"><span class="news-kind">{k}</span> {t}</span></li>'
                 for d, k, t in news_events()[:c.NEWS_COUNT])
-    highlights = join(f"""<li><a href="research.html#research-{i}">
-  <span class="hl-num">{i}</span>
-  <span class="hl-title">{r["title"]}</span>
-  <span class="hl-text">{r["summary"]}</span>
-</a></li>""" for i, r in enumerate(c.RESEARCH, 1))
+    highlights = join(f"""<a class="highlight" href="research.html#research-{i}">
+  <span class="highlight-num">{i:02d}</span>
+  <span class="highlight-title">{r["title"]}</span>
+  <span class="highlight-text">{r["summary"]}</span>
+</a>""" for i, r in enumerate(c.RESEARCH, 1))
     pubs = join([pub_entry(p) for p in PUBLICATIONS[:3]] + [poster_entry(p) for p in c.POSTERS])
-    posts = join(f"""<li><a href="{p["url"]}" target="_blank" rel="noopener">
+    posts = join(f"""<a class="post" href="{p["url"]}" target="_blank" rel="noopener">
   <span class="post-date">{p["date"]}</span>
   <span class="post-title">{p["title"]}</span>
   <span class="post-text">{p["text"]}</span>
-</a></li>""" for p in c.BLOG_POSTS if p["url"])
-    return f"""<section class="title-page wrap">
-  <div class="title-text">
-    <p class="kicker">{P["department"]} · West Virginia University</p>
-    <h1 class="name">{SITE["name"]}</h1>
-    <p class="role">{P["title"]}</p>
-    <p class="aff">Brain Mapping &amp; Neuroimaging Lab<br>Benjamin M. Statler College of Engineering and Mineral Resources<br>Morgantown, West Virginia</p>
-    <div class="title-actions">
-      <a class="cv-btn" href="{SITE["cv_url"]}" target="_blank" rel="noopener">See my CV <span aria-hidden="true">→</span></a>
-      {social_links("icon-links")}
-    </div>
+</a>""" for p in c.BLOG_POSTS if p["url"])
+    return f"""<div class="wrap home">
+  <aside class="profile">
+    <img class="avatar" src="images/{P["photo"]}" alt="Portrait of {SITE["name"]}" width="200" height="200">
+    <h1 class="profile-name">{SITE["name"]}</h1>
+    <p class="profile-title">{P["title"]}</p>
+    <p class="profile-aff"><a href="{P["affiliation_url"]}" target="_blank" rel="noopener">{P["affiliation"]}</a></p>
+    <p class="profile-loc">Morgantown, West Virginia</p>
+    <a class="btn" href="{SITE["cv_url"]}" target="_blank" rel="noopener">See my CV <span aria-hidden="true">→</span></a>
+    {social_links("profile-links")}
+  </aside>
+  <div class="home-main">
+    <section class="block intro">
+      <h2 class="block-title">About</h2>
+      {join(f"<p>{p}</p>" for p in c.BIO)}
+      <ul class="chips" aria-label="Research interests">{interests}</ul>
+    </section>
+    {row("News", f'<ul class="news">{news}</ul>')}
+    {row("Research highlights", f'<div class="highlights">{highlights}</div>')}
+    {row("Selected publications &amp; posters", f'<ul class="pubs">{pubs}</ul><p class="more"><a href="publications.html">All publications →</a></p>')}
+    {row("Articles", f'<div class="posts">{posts}</div>')}
   </div>
-  <figure class="portrait">
-    {img(P["photo"], "Portrait of " + SITE["name"])}
-  </figure>
-</section>
-
-<div class="wrap doc">
-  {row("About", join(f"<p>{p}</p>" for p in c.BIO) + f'<ul class="interests" aria-label="Research interests">{interests}</ul>', cls="about")}
-  {row("News", f'<ul class="news">{news}</ul>')}
-  {row("Research highlights", f'<ol class="hl-list">{highlights}</ol>')}
-  {row("Publications", f'<ul class="pubs">{pubs}</ul><p class="more"><a href="publications.html">All publications and posters →</a></p>')}
-  {row("Articles", f'<ul class="post-list">{posts}</ul>')}
 </div>"""
 
 
-def page(title, intro, rows):
-    return f"""<div class="wrap doc">
-  <section class="row page-head">
-    <p class="row-label">{SITE["name"]}</p>
-    <div class="row-body"><h1>{title}</h1><p class="lede">{intro}</p></div>
-  </section>
-  {rows}
+def page(title, intro, inner):
+    return f"""<section class="page-head wrap">
+  <h1>{title}</h1>
+  <p class="lede">{intro}</p>
+</section>
+<div class="wrap content">
+{inner}
 </div>"""
 
 
@@ -436,7 +435,7 @@ PAGES = {
         "My work sits where neuroimaging meets machine learning. Today I study white matter microstructure and shape "
         "with diffusion MRI; earlier projects covered generative models for financial time series, LLMs for software "
         "security and healthcare interoperability.",
-        row("Projects", join(research_entry(r, i) for i, r in enumerate(c.RESEARCH, 1))))),
+        join(research_entry(r, i) for i, r in enumerate(c.RESEARCH, 1)))),
     "publications.html": lambda: document("Publications", "publications", publications_page()),
     "career.html": lambda: document("Experience", "experience", page(
         "Experience",
@@ -448,19 +447,19 @@ PAGES = {
     "education.html": lambda: document("Education", "education", page(
         "Education",
         "From a strong grounding in computer science and engineering to doctoral research and training in biomedical engineering.",
-        join([row("Degrees", join(entry(e) for e in c.EDUCATION)),
-              row("Training programs", join(entry(e, bare=True) for e in c.PROGRAMS), "programs"),
+        join([row("Degrees &amp; schooling", join(entry(e) for e in c.EDUCATION)),
+              row("Graduate training programs", join(entry(e, bare=True) for e in c.PROGRAMS), "programs"),
               row("Certifications", li_list(ext(u, t, "") for t, u in c.CERTIFICATIONS)),
-              row("Service", li_list(
+              row("Service &amp; volunteering", li_list(
                   f'<span class="entry-date">{d}</span> {t}' for d, t in c.VOLUNTEERING))]))),
     "projects.html": lambda: document("Projects", "projects", page(
         "Projects",
         "Hands-on work spanning machine learning, information retrieval, mobile development and IoT.",
-        row("Selected", join(entry(p, bare=True) for p in c.PROJECTS)))),
+        join(entry(p, bare=True) for p in c.PROJECTS))),
     "awards.html": lambda: document("Awards", "awards", page(
         "Awards &amp; honors",
         "Fellowships, scholarships and competition results.",
-        row("Honors", join(award_entry(a) for a in c.AWARDS)))),
+        join(award_entry(a) for a in c.AWARDS))),
 }
 
 
