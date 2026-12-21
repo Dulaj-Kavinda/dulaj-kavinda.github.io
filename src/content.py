@@ -30,15 +30,15 @@ NAV = [
     ("awards", "Awards", "awards.html"),
 ]
 
-# (icon, url, label). icon = a name in ICONS in build.py
+# (url, label) — shown as plain text links under the name on the home page and in the footer
 PROFILE_LINKS = [
-    ("email", "#contact", "Email"),
-    ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
-    ("linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
-    ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
-    ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
-    ("medium", "https://medium.com/@DulajDasanayake", "Medium"),
-    ("twitter-x", "https://x.com/dulajkavinda98", "X"),
+    ("#contact", "Email"),
+    ("https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
+    ("https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
+    ("https://github.com/Dulaj-Kavinda", "GitHub"),
+    ("https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
+    ("https://medium.com/@DulajDasanayake", "Medium"),
+    ("https://x.com/dulajkavinda98", "X"),
 ]
 
 PROFILE = {
@@ -268,7 +268,6 @@ CERTIFICATIONS = [
 VOLUNTEERING = [
     ("Mar. 2023", "Organized the Department Career Fair as part of the organizing committee – Department of Computer Science and Engineering, University of Moratuwa"),
     ("Jun. 2019 – Aug. 2023", "Contributed to virtual asteroid search campaigns and knowledge-sharing sessions – SEDS Mora, University of Moratuwa"),
-    ("Aug. 2020 – Aug. 2021", "Hosted knowledge-sharing sessions for students – ACM Student Chapter, University of Moratuwa"),
     ("Aug. 2019", "Volunteered as an instructor in mathematics seminars at Kotadeniyawa Central College – Students Union, University of Moratuwa"),
 ]
 
