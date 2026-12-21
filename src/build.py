@@ -28,8 +28,20 @@ def join(items, sep="\n"):
     return sep.join(i for i in items if i)
 
 
+def link_icon(url, label):
+    """Pick an icon for a link button from where it points."""
+    u = url.lower()
+    for key, name in [("github.com", "github"), ("youtu.be", "youtube"), ("youtube.com", "youtube"),
+                      ("scholar.google", "google-scholar"), ("doi.org", "doi"), ("medium.com", "medium"),
+                      ("orcid.org", "orcid"), ("researchgate.net", "researchgate")]:
+        if key in u:
+            return name
+    return "play" if "video" in label.lower() else "link"
+
+
 def ext(url, label, cls="tag-link"):
-    return f'<a href="{url}" target="_blank" rel="noopener" class="{cls}">{label}</a>'
+    inner = f"{icon(link_icon(url, label))}<span>{label}</span>" if cls == "tag-link" else label
+    return f'<a href="{url}" target="_blank" rel="noopener" class="{cls}">{inner}</a>'
 
 
 def img(path, alt, cls=""):
@@ -71,6 +83,10 @@ ICONS = {name: _svg_file(file) for name, file in [
     ("researchgate", "researchgate"), ("twitter-x", "twitter-x")]}
 ICONS["linkedin"] = ("0 0 24 24", '<path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>')
 ICONS["orcid"] = ("0 0 24 24", '<circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.7"/><text x="12" y="16.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="currentColor">iD</text>')
+ICONS["youtube"] = ("0 0 24 24", '<path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/>')
+ICONS["doi"] = ("0 0 24 24", '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 2.75h8.5L19 7.25v14H6z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M14.25 2.75v4.75H19M9 12h7M9 15.5h7M9 19h4.5"/>')
+ICONS["play"] = ("0 0 24 24", '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.2v7.6l6-3.8z"/>')
+ICONS["link"] = ("0 0 24 24", '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>')
 ICONS["email"] = ("0 0 24 24", '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 5.5h18v13H3z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m3.5 6 8.5 7 8.5-7"/>')
 
 
