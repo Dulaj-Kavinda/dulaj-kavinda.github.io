@@ -55,7 +55,7 @@ BIO = [
 
 INTERESTS = [
     "Diffusion MRI", "White matter tractometry", "Neuroimaging pipelines", "Machine learning",
-    "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
+    "Digital health &amp; AI", "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
 ]
 
 # (date, html)
@@ -63,7 +63,7 @@ NEWS = [
     ("Oct 2026", "Presented the <strong>BundleShape</strong> poster at the Van Liere and WV IDeA Research Conference, WVU."),
     ("Aug 2026", "Presented <strong>BundleShape</strong> at the <strong>NIH BRAIN Initiative Conference</strong> in Rockville, MD."),
     ("2026", "Awarded the <strong>Deppe Fellowship</strong> for 2026–27 by the Statler College of Engineering, WVU."),
-    ("2026", "Joined the <strong>NRT traineeship</strong> program at WVU."),
+    ("2026", "Joined <strong>BridgesDH</strong>, WVU's NSF Research Traineeship (NRT) in digital health and AI."),
     ("Jan 2026", "Started my Ph.D. in Biomedical Engineering at West Virginia University in the Brain Mapping &amp; Neuroimaging Lab."),
     ("Dec 2025", "Paper on hybrid ML for market-exit forecasting published at <strong>IEEE ICOIACT 2025</strong>."),
     ("Dec 2023", "Virtually presented our deep learning market-bottom forecasting paper at <strong>IEEE BigData 2023</strong>."),
@@ -302,7 +302,7 @@ HIGHLIGHTS = [
      "Rockville, MD", "Aug 2026"),
     ("photos/conferences/van-liere-2026.jpg", "BundleShape at the Van Liere and WV IDeA Research Conference",
      "West Virginia University", "Oct 2026"),
-    ("photos/traineeship/nrt-2026-outdoor.jpg", "Team building with the NRT traineeship cohort",
+    ("photos/traineeship/nrt-2026-outdoor.jpg", "Team building with the BridgesDH (NSF NRT) trainee cohort",
      "West Virginia", "2026"),
 ]
 
@@ -401,10 +401,12 @@ AWARDS = [
     },
     {
         "mono": "NRT",
-        "title": "NRT Traineeship",
+        "title": "NSF Research Traineeship – Bridges in Digital Health (BridgesDH)",
         "date": "2026",
-        "description": "Selected as a trainee in the NRT (Research Traineeship) program at West Virginia University.",
-        "images": [("photos/traineeship/nrt-2026-outdoor.jpg", "NRT trainees on a team-building ropes course"),
+        "highlight": "Selected as a trainee in BridgesDH, West Virginia University's graduate traineeship in digital health and AI, funded by the U.S. National Science Foundation through its NSF Research Traineeship (NRT) program.",
+        "description": "BridgesDH trains master's and doctoral students from engineering, computer science, mathematics, medicine, health and the physical sciences to work in collaborative teams, developing and applying data science and AI to digital health challenges.",
+        "note": "Backed by a $3 million NSF award, BridgesDH addresses rising healthcare costs, a growing elderly population and health disparities, particularly in rural communities, through advances in digital health and artificial intelligence, while training the next generation of professionals to develop and deploy them.",
+        "images": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees on a team-building ropes course"),
                    ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
     },
     {
