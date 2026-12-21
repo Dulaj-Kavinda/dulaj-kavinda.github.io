@@ -30,15 +30,15 @@ NAV = [
     ("awards", "Awards", "awards.html"),
 ]
 
-# (url, label) — shown as plain text links under the name on the home page and in the footer
+# (icon, url, label). icon = a name in ICONS in build.py
 PROFILE_LINKS = [
-    ("#contact", "Email"),
-    ("https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
-    ("https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
-    ("https://github.com/Dulaj-Kavinda", "GitHub"),
-    ("https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
-    ("https://medium.com/@DulajDasanayake", "Medium"),
-    ("https://x.com/dulajkavinda98", "X"),
+    ("email", "#contact", "Email"),
+    ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
+    ("linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
+    ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
+    ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
+    ("medium", "https://medium.com/@DulajDasanayake", "Medium"),
+    ("twitter-x", "https://x.com/dulajkavinda98", "X"),
 ]
 
 PROFILE = {
