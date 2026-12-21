@@ -75,6 +75,7 @@ PUBLICATIONS = [
         "key": "icoiact25",
         "authors": "<strong>D. Dasanayake</strong>, M. Gunarathna, C. Mahaarachchi, J. Kalsara, S. Ahangama, I. Perera",
         "title": "Hybrid Machine Learning for Strategic Market Exit Forecasting: Adversarial Modeling and Supervised Classification",
+        "summary": "WGAN-GP forecasting, wave-shape recognition and XGBoost to predict market tops.",
         "venue": "Proceedings of the 8th IEEE International Conference on Information and Communications Technology (ICOIACT)",
         "short": "IEEE ICOIACT",
         "place": "Yogyakarta, Indonesia",
@@ -128,7 +129,6 @@ EDUCATION = [
             "<br><br>Research focus: diffusion MRI tractometry, nonlinear tract registration, white matter analysis and machine learning.",
         )],
         "badge": ("https://www.wvu.edu", "West Virginia University"),
-        "mono": "WVU",
     },
     {
         "logo": "logos/uom.png", "alt": "UOM Logo",
@@ -183,7 +183,6 @@ CAREER = [
                      "Conducting Ph.D. research on diffusion MRI tractometry and white matter microstructure analysis, "
                      "processing large neuroimaging datasets on HPC environments with DIPY-based pipelines.")],
         "tech": "Python, DIPY, SLURM HPC, Bash, Linux",
-        "mono": "WVU",
         "badge": ("https://www.wvu.edu", "West Virginia University"),
     },
     {
@@ -293,23 +292,34 @@ POSTERS = [
             ("NIH BRAIN Initiative Conference", "Rockville, MD", "Aug. 11–13, 2026"),
             ("Van Liere and WV IDeA Research Conference", "West Virginia University", "Oct. 2–3, 2026"),
         ],
+        "photos": [
+            ("photos/conferences/nih-brain-2026.jpg", "Presenting BundleShape at the NIH BRAIN Initiative Conference, Rockville, MD, Aug. 2026"),
+            ("photos/conferences/van-liere-2026.jpg", "BundleShape at the Van Liere and WV IDeA Research Conference, WVU, Oct. 2026"),
+        ],
     },
 ]
 
-# Photo highlights shown on the home and research pages: (image, caption, place, date)
-HIGHLIGHTS = [
-    ("photos/conferences/nih-brain-2026.jpg", "Presenting BundleShape at the NIH BRAIN Initiative Conference",
-     "Rockville, MD", "Aug 2026"),
-    ("photos/conferences/van-liere-2026.jpg", "BundleShape at the Van Liere and WV IDeA Research Conference",
-     "West Virginia University", "Oct 2026"),
-    ("photos/traineeship/nrt-2026-outdoor.jpg", "Team building with the BridgesDH (NSF NRT) trainee cohort",
-     "West Virginia", "2026"),
+# Graduate training programs
+PROGRAMS = [
+    {
+        "heading": "Bridges in Digital Health (BridgesDH) – NSF Research Traineeship",
+        "subheading": "Graduate trainee, West Virginia University",
+        "entries": [("2026 – Present",
+                     "BridgesDH is a graduate traineeship at West Virginia University supported by the U.S. National Science Foundation "
+                     "through its NSF Research Traineeship (NRT) program. It trains master's and doctoral students from engineering, "
+                     "computer science, mathematics, medicine, health and the physical sciences to work in collaborative teams, "
+                     "developing and applying data science and AI to digital health challenges such as rising healthcare costs, "
+                     "an aging population and health disparities in rural communities.")],
+        "photos": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees on a team-building ropes course"),
+                   ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
+    },
 ]
 
 # ----------------------------------------------------------------- research
 RESEARCH = [
     {
         "title": "White Matter Tractometry and Diffusion MRI Analysis",
+        "summary": "Along-tract analysis of white matter microstructure and shape from diffusion MRI.",
         "role": "Ph.D. Research – Brain Mapping &amp; Neuroimaging Lab, West Virginia University (Jan. 2026 – Present)",
         "description": (
             "Research on diffusion MRI-based white matter analysis using tractometry pipelines and the integration of machine learning. "
@@ -318,13 +328,12 @@ RESEARCH = [
         "points": [
             "Studying tract-specific microstructural properties (FA, MD) using along-tract statistical analysis.",
             "Working with MRI preprocessing pipelines including denoising, tractography, bundle segmentation, and bundle analytics on HPC environments.",
-            "Developing <strong>BundleShape</strong>, a Jacobian-determinant shape descriptor from nonlinear bundle registration, presented at the NIH BRAIN Initiative Conference and the Van Liere and WV IDeA Research Conference (2026).",
+            "Developing <strong>BundleShape</strong>, a Jacobian-determinant shape descriptor derived from nonlinear bundle registration (see <a href=\"publications.html#posters\">posters</a>).",
         ],
-        "photos": [("photos/conferences/nih-brain-2026.jpg", "BundleShape poster at the NIH BRAIN Initiative Conference, Aug. 2026"),
-                   ("photos/conferences/van-liere-2026.jpg", "BundleShape poster at the Van Liere and WV IDeA Research Conference, Oct. 2026")],
     },
     {
         "title": "Large Language Model-Based Deobfuscation of Obfuscated Android SDKs",
+        "summary": "Using LLMs to recover readable code from heavily obfuscated Android SDKs.",
         "role": "Remote Collaboration, College of William &amp; Mary, USA (May 2025 – Jan. 2026)",
         "description": (
             "Contributed to research on deobfuscating heavily obfuscated Android SDKs using large language models. "
@@ -337,6 +346,7 @@ RESEARCH = [
     },
     {
         "title": "Hybrid Machine Learning for Strategic Market Exit Forecasting: Adversarial Modeling and Supervised Classification",
+        "summary": "WGAN-GP forecasting, wave-shape recognition and XGBoost to predict market tops.",
         "role": "Extension on Final Year Research &amp; Development Project (Mar. 2025 – Jul. 2025)",
         "description": (
             "This work extends the prior bottom-turning-point research to market top (exit) prediction. It proposes a hybrid pipeline that unifies "
@@ -352,6 +362,7 @@ RESEARCH = [
     },
     {
         "title": "Generative Adversarial Network (GAN)-Based Forecasting of Market Movements and Prediction of Bottom Turning Points",
+        "summary": "A WGAN-GP + GRU model with an XGBoost classifier to predict market bottoms.",
         "role": "Final Year Research &amp; Development Project – Undergraduate Thesis (Oct. 2022 – Jul. 2023)",
         "description": (
             "Proposed a novel approach for forecasting market turning points using deep learning. The solution combines a WGAN-GP model with Gated Recurrent Units (GRUs) "
@@ -373,6 +384,7 @@ RESEARCH = [
     },
     {
         "title": "HL7v2 Mapping Accelerator for Open Healthcare Integration",
+        "summary": "A YAML-driven mapping engine translating HL7v2 messages to JSON and XML.",
         "role": "Independent Research Project at WSO2",
         "description": (
             "Designed and implemented a lightweight mapping engine for the HL7v2 messaging standard, supporting healthcare data transformation into JSON and XML formats. "
@@ -393,21 +405,10 @@ RESEARCH = [
 # ------------------------------------------------------------------- awards
 AWARDS = [
     {
-        "mono": "WVU",
         "title": "Deppe Fellowship",
         "date": "2026–27",
         "highlight": "Awarded the Deppe Fellowship for the 2026–27 academic year by the Benjamin M. Statler College of Engineering and Mineral Resources, West Virginia University.",
         "description": "The fellowship supports graduate student research in the biological, biotechnological and biomedical sciences at the Statler College. I'm grateful to the Department of Chemical and Biomedical Engineering, my advisor, and the donors whose generosity makes it possible.",
-    },
-    {
-        "mono": "NRT",
-        "title": "NSF Research Traineeship – Bridges in Digital Health (BridgesDH)",
-        "date": "2026",
-        "highlight": "Selected as a trainee in BridgesDH, West Virginia University's graduate traineeship in digital health and AI, funded by the U.S. National Science Foundation through its NSF Research Traineeship (NRT) program.",
-        "description": "BridgesDH trains master's and doctoral students from engineering, computer science, mathematics, medicine, health and the physical sciences to work in collaborative teams, developing and applying data science and AI to digital health challenges.",
-        "note": "Backed by a $3 million NSF award, BridgesDH addresses rising healthcare costs, a growing elderly population and health disparities, particularly in rural communities, through advances in digital health and artificial intelligence, while training the next generation of professionals to develop and deploy them.",
-        "images": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees on a team-building ropes course"),
-                   ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
     },
     {
         "logos": [("logos/uom.png", "UOM Logo")],
@@ -458,7 +459,6 @@ AWARDS = [
         "note": "This competition, organized by SEDS Mora in collaboration with the Arthur C. Clarke Institute, challenges students to engineer hardware-based tracking solutions for space-themed applications such as model rockets and scientific payloads.",
     },
     {
-        "mono": "UGC",
         "title": "Mahapola Merit Scholarship",
         "date": "Oct. 2018",
         "description": "Awarded by the University Grants Commission, Sri Lanka, for academic excellence in the G.C.E. Advanced Level; ranked 23rd in the district and 230th island-wide out of over 32,000 candidates.",
