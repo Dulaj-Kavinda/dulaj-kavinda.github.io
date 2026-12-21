@@ -33,7 +33,7 @@ PROFILE_LINKS = [
 ]
 
 PROFILE = {
-    "photo": "profile-photo.jpg",
+    "photo": "profile/profile-photo.jpg",
     "title": "Ph.D. Student, Biomedical Engineering",
     "affiliation": "Brain Mapping &amp; Neuroimaging Lab<br>West Virginia University",
     "affiliation_url": "https://www.wvu.edu",
@@ -42,8 +42,9 @@ PROFILE = {
 BIO = [
     "I am a Ph.D. student in Biomedical Engineering at <strong>West Virginia University</strong>, working in the "
     "Brain Mapping &amp; Neuroimaging Lab at the Benjamin M. Statler College of Engineering and Mineral Resources, "
-    "where I am supported by the <strong>Deppe Fellowship</strong>. My research uses diffusion MRI to study the "
-    "brain's white matter, with a focus on tractometry, nonlinear tract registration and machine learning.",
+    "and a 2026–27 <strong>Deppe Fellow</strong>. My research uses diffusion MRI to study the "
+    "brain's white matter, with a focus on tractometry, nonlinear tract registration and machine learning. My current project, "
+    "<strong>BundleShape</strong>, quantifies the morphology of white matter bundles from nonlinear bundle registration.",
     "Before my doctoral studies I spent several years as a software engineer at the <strong>London Stock Exchange "
     "Group</strong> and <strong>Xeptagon</strong>, building trading and climate-finance systems. I hold a B.Sc. "
     "Engineering (Hons.) in Computer Science and Engineering from the <strong>University of Moratuwa</strong>, "
@@ -59,7 +60,11 @@ INTERESTS = [
 
 # (date, html)
 NEWS = [
-    ("Jan 2026", "Started my Ph.D. in Biomedical Engineering at West Virginia University, joining the Brain Mapping &amp; Neuroimaging Lab as a <strong>Deppe Fellow</strong>."),
+    ("Oct 2026", "Presented the <strong>BundleShape</strong> poster at the Van Liere and WV IDeA Research Conference, WVU."),
+    ("Aug 2026", "Presented <strong>BundleShape</strong> at the <strong>NIH BRAIN Initiative Conference</strong> in Rockville, MD."),
+    ("2026", "Awarded the <strong>Deppe Fellowship</strong> for 2026–27 by the Statler College of Engineering, WVU."),
+    ("2026", "Joined the <strong>NRT traineeship</strong> program at WVU."),
+    ("Jan 2026", "Started my Ph.D. in Biomedical Engineering at West Virginia University in the Brain Mapping &amp; Neuroimaging Lab."),
     ("Dec 2025", "Paper on hybrid ML for market-exit forecasting published at <strong>IEEE ICOIACT 2025</strong>."),
     ("Dec 2023", "Virtually presented our deep learning market-bottom forecasting paper at <strong>IEEE BigData 2023</strong>."),
     ("Jul 2023", "Graduated with First Class Honors from the University of Moratuwa."),
@@ -90,21 +95,21 @@ PUBLICATIONS = [
 
 BLOG_POSTS = [
     {
-        "image": "blog_hl7.png",
+        "image": "blog/hl7v2.png",
         "date": "Jul 1, 2022",
         "title": "What exactly is HL7 v2?",
         "text": "An easy-to-follow guide to understanding HL7 v2 and why it plays a crucial role in streamlining healthcare data exchange.",
         "url": "https://medium.com/@DulajDasanayake/what-exactly-is-hl7-v2-147c121d0c52",
     },
     {
-        "image": "blog_RL.jpg",
+        "image": "blog/reinforcement-learning.jpg",
         "date": "Jul 7, 2025",
         "title": "The Basics of Reinforcement Learning: How AI Learns from Trial and Error",
         "text": "Explores how AI agents learn optimal behaviors by interacting with environments, receiving feedback, and refining actions over time.",
         "url": "https://medium.com/@DulajDasanayake/the-basics-of-reinforcement-learning-how-ai-learns-from-trial-and-error-3ca11ecd362c",
     },
     {
-        "image": "blog-img2.png",
+        "image": None,
         "date": "Coming Soon",
         "title": "New insights on AI &amp; systems",
         "text": "Stay tuned for my next article covering current research and industry applications.",
@@ -123,9 +128,10 @@ EDUCATION = [
             "<br><br>Research focus: diffusion MRI tractometry, nonlinear tract registration, white matter analysis and machine learning.",
         )],
         "badge": ("https://www.wvu.edu", "West Virginia University"),
+        "mono": "WVU",
     },
     {
-        "logo": "uom-logo.png", "alt": "UOM Logo",
+        "logo": "logos/uom.png", "alt": "UOM Logo",
         "heading": "University of Moratuwa, Sri Lanka",
         "subheading": "B.Sc. Engineering (Hons.) Computer Science and Engineering",
         "entries": [(
@@ -139,7 +145,7 @@ EDUCATION = [
         "badge": ("https://uom.lk", "University of Moratuwa"),
     },
     {
-        "logo": "esoft-logo.png", "alt": "ESOFT Logo",
+        "logo": "logos/esoft.png", "alt": "ESOFT Logo",
         "heading": "ESOFT Metro Campus",
         "subheading": "Pearson Approved Diploma in Software Engineering",
         "entries": [(
@@ -149,7 +155,7 @@ EDUCATION = [
         "badge": ("https://www.esoft.lk", "ESOFT Metro Campus"),
     },
     {
-        "logo": "bc-logo.png", "alt": "Bandaranayake College Logo",
+        "logo": "logos/bc.png", "alt": "Bandaranayake College Logo",
         "heading": "Bandaranayake College, Sri Lanka",
         "subheading": "General Certificate of Education Advanced &amp; Ordinary Levels",
         "entries": [
@@ -177,10 +183,11 @@ CAREER = [
                      "Conducting Ph.D. research on diffusion MRI tractometry and white matter microstructure analysis, "
                      "processing large neuroimaging datasets on HPC environments with DIPY-based pipelines.")],
         "tech": "Python, DIPY, SLURM HPC, Bash, Linux",
+        "mono": "WVU",
         "badge": ("https://www.wvu.edu", "West Virginia University"),
     },
     {
-        "logo": "xeptagon-logo.png", "alt": "Xeptagon Logo",
+        "logo": "logos/xeptagon.png", "alt": "Xeptagon Logo",
         "heading": "Senior Software Engineer | Software Engineer",
         "entries": [("Nov. 2025 – Dec. 2025 | May 2025 – Nov. 2025",
                      "Designed and developed full-stack modules integrating commercial APIs with climate finance trading platforms "
@@ -189,7 +196,7 @@ CAREER = [
         "badge": ("https://www.xeptagon.com", "Xeptagon (Pvt) Ltd"),
     },
     {
-        "logo": "lseg-logo.png", "alt": "LSEG Logo",
+        "logo": "logos/lseg.png", "alt": "LSEG Logo",
         "heading": "Software Engineer",
         "entries": [("Jul. 2023 – Apr. 2025",
                      "Developed and tested the Post Trade Transaction Processing System (PTTPS) for the FX team, and enhanced the "
@@ -198,7 +205,7 @@ CAREER = [
         "badge": ("https://www.lseg.com", "London Stock Exchange Group"),
     },
     {
-        "logo": "wso2-logo.png", "alt": "WSO2 Logo",
+        "logo": "logos/wso2.png", "alt": "WSO2 Logo",
         "heading": "Software Engineering Intern",
         "entries": [("Dec. 2021 – Aug. 2022",
                      "Completed an independent research project implementing a mapping accelerator for the HL7v2 messaging standard in "
@@ -207,7 +214,7 @@ CAREER = [
         "badge": ("https://wso2.com", "WSO2 Lanka (Pvt) Ltd"),
     },
     {
-        "logo": "thinkblue-logo.png", "alt": "Think Blue Logo",
+        "logo": "logos/thinkblue.png", "alt": "Think Blue Logo",
         "heading": "Data Science Engineering Intern",
         "entries": [("Jan. 2022 – Jul. 2022",
                      "Handled data scraping, visualization, and analysis for business insights.")],
@@ -278,6 +285,27 @@ PROJECTS = [
     },
 ]
 
+POSTERS = [
+    {
+        "authors": "<strong>D. Dasanayake</strong>, S. N. Amit, B. Q. Chandio",
+        "title": "BundleShape: Quantifying White Matter Morphology Using Nonlinear Bundle Registration",
+        "presentations": [
+            ("NIH BRAIN Initiative Conference", "Rockville, MD", "Aug. 11–13, 2026"),
+            ("Van Liere and WV IDeA Research Conference", "West Virginia University", "Oct. 2–3, 2026"),
+        ],
+    },
+]
+
+# Photo highlights shown on the home and research pages: (image, caption, place, date)
+HIGHLIGHTS = [
+    ("photos/conferences/nih-brain-2026.jpg", "Presenting BundleShape at the NIH BRAIN Initiative Conference",
+     "Rockville, MD", "Aug 2026"),
+    ("photos/conferences/van-liere-2026.jpg", "BundleShape at the Van Liere and WV IDeA Research Conference",
+     "West Virginia University", "Oct 2026"),
+    ("photos/traineeship/nrt-2026-outdoor.jpg", "Team building with the NRT traineeship cohort",
+     "West Virginia", "2026"),
+]
+
 # ----------------------------------------------------------------- research
 RESEARCH = [
     {
@@ -290,7 +318,10 @@ RESEARCH = [
         "points": [
             "Studying tract-specific microstructural properties (FA, MD) using along-tract statistical analysis.",
             "Working with MRI preprocessing pipelines including denoising, tractography, bundle segmentation, and bundle analytics on HPC environments.",
+            "Developing <strong>BundleShape</strong>, a Jacobian-determinant shape descriptor from nonlinear bundle registration, presented at the NIH BRAIN Initiative Conference and the Van Liere and WV IDeA Research Conference (2026).",
         ],
+        "photos": [("photos/conferences/nih-brain-2026.jpg", "BundleShape poster at the NIH BRAIN Initiative Conference, Aug. 2026"),
+                   ("photos/conferences/van-liere-2026.jpg", "BundleShape poster at the Van Liere and WV IDeA Research Conference, Oct. 2026")],
     },
     {
         "title": "Large Language Model-Based Deobfuscation of Obfuscated Android SDKs",
@@ -333,11 +364,11 @@ RESEARCH = [
             "Conducted extensive feature engineering using Fourier analysis, PCA, and VAE.",
             "Built a web interface using Next.js for real-time visualization of predictions.",
         ],
-        "figure": ("fyp-architecture.png", "Forecasting System Architecture",
+        "figure": ("research/figures/gan-forecasting-architecture.png", "Forecasting System Architecture",
                    "Architecture of the GAN-GRU-based forecasting framework"),
         "links": [("https://youtu.be/sZjwhfJUSSc", "Project video")],
         "publication": "bigdata23",
-        "publication_figure": ("bigdata-presentation.jpg", "IEEE BigData 23 Presentation",
+        "publication_figure": ("photos/conferences/ieee-bigdata-2023.jpg", "IEEE BigData 23 Presentation",
                                "Virtually presented the paper at IEEE BigData 2023"),
     },
     {
@@ -353,7 +384,7 @@ RESEARCH = [
             "Explored use cases in electronic medical records (EMRs) and lab systems for real-world validation.",
             "Published a foundational technical blog to demystify HL7v2 and its role in modern healthcare APIs.",
         ],
-        "figure": ("hl7-architecture.png", "HL7v2 Architecture",
+        "figure": ("research/figures/hl7v2-architecture.png", "HL7v2 Architecture",
                    "System architecture of the HL7v2 transformation pipeline"),
         "links": [("https://medium.com/@DulajDasanayake/what-exactly-is-hl7-v2-147c121d0c52", "Blog article")],
     },
@@ -362,54 +393,62 @@ RESEARCH = [
 # ------------------------------------------------------------------- awards
 AWARDS = [
     {
-        "title": "Deppe Fellowship Award – West Virginia University",
-        "date": "Benjamin M. Statler College of Engineering and Mineral Resources",
-        "highlight": "Awarded the Deppe Fellowship by the Benjamin M. Statler College of Engineering and Mineral Resources at West Virginia University for the academic year, as a Ph.D. student in the BMN Lab.",
-        "description": "",
-        "note": "The Deppe endowment provides graduate student research fellowships in the biological, biotechnological and biomedical sciences at the Statler College. Recipients are selected by the appropriate officials in the College with the approval of the Dean. The gift is also expected to qualify for a match under Senate Bill 287, the West Virginia Research Trust Fund.",
+        "mono": "WVU",
+        "title": "Deppe Fellowship",
+        "date": "2026–27",
+        "highlight": "Awarded the Deppe Fellowship for the 2026–27 academic year by the Benjamin M. Statler College of Engineering and Mineral Resources, West Virginia University.",
+        "description": "The fellowship supports graduate student research in the biological, biotechnological and biomedical sciences at the Statler College. I'm grateful to the Department of Chemical and Biomedical Engineering, my advisor, and the donors whose generosity makes it possible.",
     },
     {
-        "logos": [("uom-logo.png", "UOM Logo")],
+        "mono": "NRT",
+        "title": "NRT Traineeship",
+        "date": "2026",
+        "description": "Selected as a trainee in the NRT (Research Traineeship) program at West Virginia University.",
+        "images": [("photos/traineeship/nrt-2026-outdoor.jpg", "NRT trainees on a team-building ropes course"),
+                   ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
+    },
+    {
+        "logos": [("logos/uom.png", "UOM Logo")],
         "title": "Dean's List",
         "date": "Oct. 2018 – Jul. 2023",
         "description": "Recognized for academic excellence by achieving Dean's List status in 6 out of 8 semesters at the University of Moratuwa, Sri Lanka.",
     },
     {
-        "logos": [("awards/huawei-logo.png", "Huawei Logo")],
+        "logos": [("logos/huawei.png", "Huawei Logo")],
         "title": "5th Place – All-Island ICT Competition (Network Track)",
         "date": "Dec. 2022",
         "description": "Ranked 5th in Huawei's national-level ICT Competition (Network Track), demonstrating strong understanding and application of core networking technologies.",
-        "images": [("awards/huawei-ict-competition.png", "The Huawei ICT Competition")],
+        "images": [("photos/awards/huawei-ict-2022.png", "The Huawei ICT Competition")],
         "note": "The Huawei ICT Competition is a global talent development program that challenges university students to solve complex problems in networking, cloud computing, and AI. The Network Track focuses on enterprise-level routing, switching, and network security.",
     },
     {
-        "logos": [("awards/huawei-logo.png", "Huawei Logo")],
+        "logos": [("logos/huawei.png", "Huawei Logo")],
         "title": "Excellent Student Award in APAC Region – Huawei Global AppsUP 2021",
         "date": "Oct. 2021",
         "highlight": "\"Smart Reader\" mobile application using Flutter integrating Huawei kits won the Excellent Student Award from the Asia Pacific region.",
         "description": "Integrating Huawei's scanning and machine learning kits within the Flutter framework was identified as a significant contribution. Used technologies are Flutter, Dart, and HMS Core. The app is launched on Huawei AppGallery.",
-        "images": [("awards/appsup-award.png", "Huawei AppsUP Award")],
+        "images": [("photos/awards/huawei-appsup-2021.png", "Huawei AppsUP Award")],
         "note": "Huawei's AppsUP is an international app innovation contest aimed at encouraging developers to create impactful applications using Huawei Mobile Services (HMS) Core. It provides a platform for showcasing mobile innovations across multiple regions.",
     },
     {
-        "logos": [("awards/ieee.png", "IEEE Logo"), ("awards/iasa-logo.png", "IASA Logo")],
+        "logos": [("logos/ieee.png", "IEEE Logo"), ("logos/iasa.png", "IASA Logo")],
         "title": "Top 20 – InnovMind IDEATHON",
         "date": "Dec. 2020",
         "highlight": "Selected for the Top 20 finalists for the project, \"IoT Based Touchless Elevator Control\" at the InnovMind Ideathon by IEEE IAS, SLTC.",
         "description": "It was implemented as a novel application for the passengers' using elevators, designed to avoid touching the virus-contaminated surfaces on elevator buttons for the issue that arose with the COVID pandemic. A touchless elevator system is designed using a QR code scanner for device identification and MQTT protocol for communication with elevator controllers.",
-        "images": [("awards/innovomind-competition.jpg", "InnovMind IDEATHON"),
-                   ("awards/innovomind-certificate.jpg", "InnovMind IDEATHON Certificate")],
+        "images": [("photos/awards/innovmind-2020-team.jpg", "InnovMind IDEATHON"),
+                   ("photos/awards/innovmind-2020-certificate.jpg", "InnovMind IDEATHON Certificate")],
         "note": "InnovMind Ideathon is a national innovation challenge organized by IEEE SLTC Industrial Applications Society to promote creative engineering ideas. It invites multidisciplinary student teams to present problem-solving concepts with real-world potential.",
     },
     {
-        "logos": [("awards/ieee.png", "IEEE Logo"), ("awards/ieeextreme14.png", "IEEE Xtreme Logo")],
+        "logos": [("logos/ieee.png", "IEEE Logo"), ("logos/ieeextreme.png", "IEEE Xtreme Logo")],
         "title": "73rd Place – IEEE Xtreme 14.0",
         "date": "Oct. 2020",
         "description": "Ranked 73rd in Sri Lanka in the globally competitive 24-hour coding contest IEEE Xtreme 14.0, highlighting algorithmic thinking and real-time problem-solving.",
         "note": "IEEE Xtreme is an international, 24-hour programming competition where teams of IEEE student members compete in solving algorithmic challenges under time pressure, testing both collaboration and problem-solving expertise.",
     },
     {
-        "logos": [("awards/seds-mora.jpg", "SEDS Logo"), ("awards/acc-logo.png", "ACC Logo")],
+        "logos": [("logos/seds-mora.jpg", "SEDS Logo"), ("logos/acc.png", "ACC Logo")],
         "title": "1st Runners Up – Tracking Device Design Competition",
         "date": "Sep. 2019",
         "highlight": "Awarded 1st Runners Up in a joint competition by SEDS Mora and Arthur C. Clarke Institute for designing a precision tracking unit for a water rocket.",
@@ -417,6 +456,7 @@ AWARDS = [
         "note": "This competition, organized by SEDS Mora in collaboration with the Arthur C. Clarke Institute, challenges students to engineer hardware-based tracking solutions for space-themed applications such as model rockets and scientific payloads.",
     },
     {
+        "mono": "UGC",
         "title": "Mahapola Merit Scholarship",
         "date": "Oct. 2018",
         "description": "Awarded by the University Grants Commission, Sri Lanka, for academic excellence in the G.C.E. Advanced Level; ranked 23rd in the district and 230th island-wide out of over 32,000 candidates.",
