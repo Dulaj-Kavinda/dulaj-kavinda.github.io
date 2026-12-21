@@ -82,7 +82,8 @@ p { margin: 0 0 1em; }
 .content > .block:first-child, .content > article:first-child { border-top: 0; }
 .block-title { font-size: 1.45rem; margin-bottom: 20px; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.tag-link { font-size: .78rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); background: var(--surface); }
+.tag-link { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 500; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink); background: var(--surface); }
+.tag-link .icon { width: 14px; height: 14px; }
 .tag-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .more { margin-top: 18px; font-weight: 500; }
 .bullets { padding-left: 1.2em; margin: 0 0 1em; }
