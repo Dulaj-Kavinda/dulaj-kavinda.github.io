@@ -1,8 +1,8 @@
-// Mobile navigation toggle (replaces jQuery + Bootstrap JS)
-const toggler = document.querySelector(".navbar-toggler");
-const menu = document.querySelector(".navbar-collapse");
+// Mobile navigation toggle
+const toggle = document.querySelector(".nav-toggle");
+const nav = document.getElementById("site-nav");
 
-toggler?.addEventListener("click", () => {
-    const open = menu.classList.toggle("show");
-    toggler.setAttribute("aria-expanded", open);
+toggle?.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
 });

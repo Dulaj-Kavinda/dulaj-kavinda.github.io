@@ -5,8 +5,8 @@ Static site for GitHub Pages. HTML pages are generated from `src/` (Python 3 std
 ```
 src/content.py   all text, links, images (edit this to change content)
 src/build.py     layout + reusable components (header, footer, cards) + dev server
-css/             base · layout · components · home   (+ vendored bootstrap.min.css grid)
-js/              main.js (mobile nav) · typewriter.js
+css/site.css     the whole design (light + automatic dark mode, no framework)
+js/main.js       mobile nav toggle
 ```
 
 ```bash

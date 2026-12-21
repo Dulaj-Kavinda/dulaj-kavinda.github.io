@@ -12,37 +12,80 @@ SITE = {
 }
 
 NAV = [
-    ("home", "Home", "index.html"),
-    ("education", "Education", "education.html"),
-    ("career", "Career", "career.html"),
+    ("home", "About", "index.html"),
     ("research", "Research", "research.html"),
+    ("publications", "Publications", "publications.html"),
+    ("experience", "Experience", "career.html"),
+    ("education", "Education", "education.html"),
     ("projects", "Projects", "projects.html"),
     ("awards", "Awards", "awards.html"),
 ]
 
-# (kind, url, label). kind "fa" = Font Awesome class, "img" = file in images/icons
-HERO_SOCIALS = [
-    ("fa", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "fa-linkedin", "LinkedIn"),
-    ("fa", "https://www.instagram.com/dulaj_kavinda_98/profilecard/?igsh=bGtsMHJtd2VpN2Zx", "fa-instagram", "Instagram"),
-    ("img", "https://x.com/dulajkavinda98?s=21&t=XB2X6NZhT37xtIvBAcLJww", "twitter-x", "X"),
-    ("fa", "https://github.com/Dulaj-Kavinda", "fa-github", "GitHub"),
+# (icon, url, label). icon = file in images/icons (svg) or a Font Awesome class
+PROFILE_LINKS = [
+    ("fa-envelope", "#contact", "Email"),
+    ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
+    ("fa-linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
+    ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
+    ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
+    ("medium", "https://medium.com/@DulajDasanayake", "Medium"),
+    ("twitter-x", "https://x.com/dulajkavinda98", "X"),
 ]
 
-FOOTER_SOCIALS = [
-    ("fa", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "fa-linkedin", "LinkedIn"),
-    ("fa", "https://github.com/Dulaj-Kavinda", "fa-github", "GitHub"),
-    ("img", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "google-scholar", "Google Scholar"),
-    ("img", "https://medium.com/@DulajDasanayake", "medium", "Medium"),
-    ("img", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "researchgate", "ResearchGate"),
+PROFILE = {
+    "photo": "profile-photo.jpg",
+    "title": "Ph.D. Student, Biomedical Engineering",
+    "affiliation": "Brain Mapping &amp; Neuroimaging Lab<br>West Virginia University",
+    "affiliation_url": "https://www.wvu.edu",
+}
+
+BIO = [
+    "I am a Ph.D. student in Biomedical Engineering at <strong>West Virginia University</strong>, working in the "
+    "Brain Mapping &amp; Neuroimaging Lab at the Benjamin M. Statler College of Engineering and Mineral Resources, "
+    "where I am supported by the <strong>Deppe Fellowship</strong>. My research uses diffusion MRI to study the "
+    "brain's white matter, with a focus on tractometry, nonlinear tract registration and machine learning.",
+    "Before my doctoral studies I spent several years as a software engineer at the <strong>London Stock Exchange "
+    "Group</strong> and <strong>Xeptagon</strong>, building trading and climate-finance systems. I hold a B.Sc. "
+    "Engineering (Hons.) in Computer Science and Engineering from the <strong>University of Moratuwa</strong>, "
+    "Sri Lanka, graduating with First Class Honors. My earlier research spans deep generative models for financial "
+    "time series (published at IEEE BigData and ICOIACT), LLM-based deobfuscation of Android SDKs, and healthcare "
+    "interoperability with HL7v2.",
 ]
 
-TYPEWRITER_ROLES = ["Ph.D. Student in Biomedical Engineering", "Computer Science &amp; Engineering Graduate", "Software Engineer"]
+INTERESTS = [
+    "Diffusion MRI", "White matter tractometry", "Neuroimaging pipelines", "Machine learning",
+    "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
+]
 
-HOME_CARDS = [
-    ("education.html", "card-education.jpg", "Education", "Learn about the academic journey that shaped my passion."),
-    ("career.html", "card-career.jpg", "Career", "Explore the experiences that define my growth."),
-    ("research.html", "card-research.jpg", "Research", "Discover the academic and applied research I’ve contributed to."),
-    ("awards.html", "card-awards.jpg", "Awards", "See the recognitions that reflect my commitment."),
+# (date, html)
+NEWS = [
+    ("Jan 2026", "Started my Ph.D. in Biomedical Engineering at West Virginia University, joining the Brain Mapping &amp; Neuroimaging Lab as a <strong>Deppe Fellow</strong>."),
+    ("Dec 2025", "Paper on hybrid ML for market-exit forecasting published at <strong>IEEE ICOIACT 2025</strong>."),
+    ("Dec 2023", "Virtually presented our deep learning market-bottom forecasting paper at <strong>IEEE BigData 2023</strong>."),
+    ("Jul 2023", "Graduated with First Class Honors from the University of Moratuwa."),
+]
+
+PUBLICATIONS = [
+    {
+        "key": "icoiact25",
+        "authors": "<strong>D. Dasanayake</strong>, M. Gunarathna, C. Mahaarachchi, J. Kalsara, S. Ahangama, I. Perera",
+        "title": "Hybrid Machine Learning for Strategic Market Exit Forecasting: Adversarial Modeling and Supervised Classification",
+        "venue": "Proceedings of the 8th IEEE International Conference on Information and Communications Technology (ICOIACT)",
+        "short": "IEEE ICOIACT",
+        "place": "Yogyakarta, Indonesia",
+        "year": 2025,
+        "links": [("https://doi.org/10.1109/ICOIACT67584.2025.11344867", "DOI")],
+    },
+    {
+        "key": "bigdata23",
+        "authors": "<strong>D.M.D.K. Dasanayake</strong>, H.Y. Dilshan, H.D.K.Y. Rathnaweera, S. Ahangama, I. Perera",
+        "title": "A Novel Approach for Deep Learning-Powered Forecasting of Market Bottoms in Cryptocurrency and Stock Trading",
+        "venue": "Proceedings of the IEEE International Conference on Big Data (Big Data)",
+        "short": "IEEE BigData",
+        "place": "Sorrento, Italy",
+        "year": 2023,
+        "links": [("https://doi.org/10.1109/BigData59044.2023.10386273", "DOI"), ("https://youtu.be/sZjwhfJUSSc", "Video")],
+    },
 ]
 
 BLOG_POSTS = [
@@ -274,13 +317,7 @@ RESEARCH = [
             "WGAN-GP + GRU generator for 4-step ahead forecasting; features reused downstream.",
             "Neural wave-shape detector aligned with Elliott patterns over a 9-point waveform (observed + predicted).",
         ],
-        "publication": (
-            "<strong>D. Dasanayake</strong>, M. Gunarathna, C. Mahaarachchi, J. Kalsara, S. Ahangama, I. Perera.<br>"
-            "<em>“Hybrid Machine Learning for Strategic Market Exit Forecasting: Adversarial Modeling and Supervised Classification”</em>,<br>"
-            "<span>Proceedings of the 8th IEEE International Conference on Information and Communications Technology (ICOIACT 2025), "
-            "IEEE, Dec. 2025, Yogyakarta, Indonesia.</span>"
-        ),
-        "publication_links": [("https://doi.org/10.1109/ICOIACT67584.2025.11344867", "View IEEE Publication")],
+        "publication": "icoiact25",
     },
     {
         "title": "Generative Adversarial Network (GAN)-Based Forecasting of Market Movements and Prediction of Bottom Turning Points",
@@ -298,13 +335,8 @@ RESEARCH = [
         ],
         "figure": ("fyp-architecture.png", "Forecasting System Architecture",
                    "Architecture of the GAN-GRU-based forecasting framework"),
-        "links": [("https://youtu.be/sZjwhfJUSSc", "Watch Project Video")],
-        "publication": (
-            "<strong>D.M.D.K. Dasanayake</strong>, H.Y. Dilshan, H.D.K.Y. Rathnaweera, Sapumal Ahangama, Indika Perera.<br>"
-            "<em>“A Novel Approach for Deep Learning-Powered Forecasting of Market Bottoms in Cryptocurrency and Stock Trading”</em>,<br>"
-            "<span>Proceedings of the 2023 IEEE International Conference on Big Data (Big Data 2023), IEEE, Dec. 2023, Sorrento, Italy.</span>"
-        ),
-        "publication_links": [("https://doi.org/10.1109/BigData59044.2023.10386273", "View IEEE Publication")],
+        "links": [("https://youtu.be/sZjwhfJUSSc", "Project video")],
+        "publication": "bigdata23",
         "publication_figure": ("bigdata-presentation.jpg", "IEEE BigData 23 Presentation",
                                "Virtually presented the paper at IEEE BigData 2023"),
     },
@@ -323,7 +355,7 @@ RESEARCH = [
         ],
         "figure": ("hl7-architecture.png", "HL7v2 Architecture",
                    "System architecture of the HL7v2 transformation pipeline"),
-        "links": [("https://medium.com/@DulajDasanayake/what-exactly-is-hl7-v2-147c121d0c52", "Read Blog Article")],
+        "links": [("https://medium.com/@DulajDasanayake/what-exactly-is-hl7-v2-147c121d0c52", "Blog article")],
     },
 ]
 
