@@ -336,7 +336,9 @@ PROGRAMS = [
                      "developing and applying data science and AI to digital health challenges such as rising healthcare costs, "
                      "an aging population and health disparities in rural communities.")],
         "photos": [("photos/traineeship/nrt-2026-outdoor.jpg", "BridgesDH trainees at an outdoor team-building activity"),
-                   ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar")],
+                   ("photos/traineeship/nrt-2026-seminar.jpg", "State of Research at WVU seminar"),
+                   ("photos/traineeship/nrt-2026-simulation-lab.jpg", "Clinical simulation training session"),
+                   ("photos/traineeship/nrt-2026-planetarium.jpg", "Visit to the WVU Planetarium")],
     },
 ]
 
