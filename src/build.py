@@ -206,7 +206,6 @@ def header(active):
     <a class="brand" href="index.html">{SITE["name"]}</a>
     <nav id="site-nav" class="site-nav">
       {items}
-      <a class="cv-link" href="{SITE["cv_url"]}" target="_blank" rel="noopener">CV</a>
     </nav>
     <div class="header-tools">
       {THEME_BUTTON}
@@ -218,7 +217,7 @@ def header(active):
 
 def social_links(cls):
     return f'<ul class="{cls}">' + join(
-        f'<li><a href="{u}"{"" if u.startswith("#") else " target=\"_blank\" rel=\"noopener\""} aria-label="{l}" title="{l}">{icon(i)}<span>{l}</span></a></li>'
+        f'<li><a href="{u}"{"" if u.startswith(("#", "mailto:")) else " target=\"_blank\" rel=\"noopener\""} aria-label="{l}" title="{l}">{icon(i)}<span>{l}</span></a></li>'
         for i, u, l in c.PROFILE_LINKS) + "</ul>"
 
 
@@ -241,7 +240,7 @@ def footer():
   <div class="wrap footer-inner">
     <div>
       <p class="footer-name">{SITE["full_name"]}</p>
-      <p>{SITE["email"]}</p>
+      <p><a href="mailto:{SITE["email"]}">{SITE["email"]}</a></p>
       <p>{SITE["address"]}</p>
     </div>
     {social_links("footer-links")}
@@ -287,7 +286,22 @@ def poster_entry(p, with_photos=False):
 </li>"""
 
 
-def entry(e, bare=False):
+def youtube_id(url):
+    m = re.search(r"(?:youtu\.be/|youtube\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})", url)
+    return m.group(1) if m else None
+
+
+def video_thumb(e):
+    """Clickable thumbnail of the entry's first YouTube link, if it has one."""
+    for url, _ in e.get("links", []):
+        if vid := youtube_id(url):
+            return (f'<a class="video-thumb" href="{url}" target="_blank" rel="noopener" aria-label="Watch video: {e["heading"]}">'
+                    f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
+                    f'<span class="video-play">{icon("youtube")}</span></a>')
+    return ""
+
+
+def entry(e, bare=False, video=False):
     """Education / experience / program / project row."""
     org = f'<p class="entry-org">{ext(e["badge"][0], e["badge"][1], "org-link")}</p>' if e.get("badge") else ""
     sub = f'<p class="entry-sub">{e["subheading"]}</p>' if e.get("subheading") else ""
@@ -302,6 +316,7 @@ def entry(e, bare=False):
     {sub}{org}
     {rows}
     {tech}{links}
+    {video_thumb(e) if video else ""}
     {photos(e.get("photos"))}
   </div>
 </article>"""
@@ -371,6 +386,9 @@ def document(title, active, body):
   <meta name="author" content="{SITE["name"]}">
   <meta name="color-scheme" content="light dark">
   {THEME_BOOT}
+  <link rel="icon" href="images/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -400,9 +418,12 @@ def home():
 </a>""" for i, r in enumerate(c.RESEARCH, 1))
     pubs = join([pub_entry(p) for p in PUBLICATIONS[:3]] + [poster_entry(p) for p in c.POSTERS])
     posts = join(f"""<a class="post" href="{p["url"]}" target="_blank" rel="noopener">
+  {img(p["image"], "", "post-thumb") if p.get("image") else ""}
+  <span class="post-body">
   <span class="post-date">{p["date"]}</span>
   <span class="post-title">{p["title"]}</span>
   <span class="post-text">{p["text"]}</span>
+  </span>
 </a>""" for p in c.BLOG_POSTS if p["url"])
     return f"""<div class="wrap home">
   <aside class="profile">
@@ -411,7 +432,6 @@ def home():
     <p class="profile-title">{P["title"]}</p>
     <p class="profile-aff"><a href="{P["affiliation_url"]}" target="_blank" rel="noopener">{P["affiliation"]}</a></p>
     <p class="profile-loc">Morgantown, West Virginia</p>
-    <a class="btn" href="{SITE["cv_url"]}" target="_blank" rel="noopener">See my CV <span aria-hidden="true">→</span></a>
     {social_links("profile-links")}
   </aside>
   <div class="home-main">
@@ -483,7 +503,7 @@ PAGES = {
     "projects.html": lambda: document("Projects", "projects", page(
         "Projects",
         "Hands-on work spanning machine learning, information retrieval, mobile development and IoT.",
-        join(entry(p, bare=True) for p in c.PROJECTS))),
+        join(entry(p, bare=True, video=True) for p in c.PROJECTS))),
     "awards.html": lambda: document("Awards", "awards", page(
         "Awards &amp; honors",
         "Fellowships, scholarships and competition results.",

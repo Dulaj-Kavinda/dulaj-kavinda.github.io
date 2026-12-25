@@ -6,7 +6,7 @@ SITE = {
     "last": "Dasanayake",
     "full_name": "Dulaj Kavinda Dasanayake",
     "cv_url": "https://drive.google.com/file/d/1sNIkvmHZt5kOc4aSiup0BzGbhzcI7GYi/view?usp=sharing",
-    "email": "dulaj[DOT]kavinda[DOT]dasanayake[AT]gmail[DOT]com",
+    "email": "dulaj.kavinda.dasanayake@gmail.com",
     "address": "Morgantown, West Virginia, United States",
     "year": 2026,
 }
@@ -32,13 +32,14 @@ NAV = [
 
 # (icon, url, label). icon = a name in ICONS in build.py
 PROFILE_LINKS = [
-    ("email", "#contact", "Email"),
+    ("email", "mailto:dulaj.kavinda.dasanayake@gmail.com", "Email"),
     ("google-scholar", "https://scholar.google.com/citations?hl=en&user=IfszygYAAAAJ", "Google Scholar"),
     ("orcid", "https://orcid.org/0009-0000-3030-6148", "ORCID"),
     ("linkedin", "https://www.linkedin.com/in/dulaj-kavinda-dasanayake/", "LinkedIn"),
     ("github", "https://github.com/Dulaj-Kavinda", "GitHub"),
     ("researchgate", "https://www.researchgate.net/profile/Dulaj-Dasanayake", "ResearchGate"),
     ("medium", "https://medium.com/@DulajDasanayake", "Medium"),
+    ("youtube", "https://www.youtube.com/@dulajkavinda2766", "YouTube"),
     ("twitter-x", "https://x.com/dulajkavinda98", "X"),
 ]
 
@@ -65,7 +66,7 @@ BIO = [
 
 INTERESTS = [
     "Diffusion MRI", "White matter tractometry", "Neuroimaging pipelines", "Machine learning",
-    "Generative models", "Time-series forecasting", "Large language models", "Healthcare informatics",
+    "Generative models", "Time-series forecasting", "Large language models",
 ]
 
 # Hand-written news items that don't belong to any list below: (date "YYYY-MM" or "YYYY", html)
@@ -295,7 +296,7 @@ PROJECTS = [
         "heading": "Smart Travel Planner Application", "subheading": "Software Engineering Group Project",
         "entries": [("Jul. 2021 – Dec. 2021", "Created a rule-based itinerary planner integrating Google Places and Maps APIs for real-time recommendations and navigation based on user preferences.")],
         "tech": "Flutter, Dart, Firestore, Google APIs",
-        "links": [("https://github.com/hypers-lab/smart-travel-planner", "Source")],
+        "links": [("https://github.com/hypers-lab/smart-travel-planner", "Source"), ("https://youtu.be/9VbHaTpXq-Q", "Video")],
     },
     {
         "heading": "IoT-Based Touchless Elevator System", "subheading": "IoT Hardware Project",
